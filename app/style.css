@@ -1,0 +1,196 @@
+:root {
+  --paper: #f7f5f0;
+  --card: #ffffff;
+  --ink: #1f2421;
+  --muted: #6b7069;
+  --line: #e3ded4;
+  --accent: #0f766e;
+  --accent-soft: #e6f2f0;
+  --warn: #a8560c;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(31, 36, 33, 0.06), 0 8px 24px rgba(31, 36, 33, 0.05);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 28px clamp(16px, 4vw, 48px) 48px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", "Noto Naskh Arabic", "Traditional Arabic", Tahoma, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto 22px;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--muted);
+}
+
+.actions { display: flex; gap: 8px; }
+
+button {
+  font: inherit;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+
+button:hover { background: #0b5f59; }
+button:active { transform: translateY(1px); }
+button:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+
+button.ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+button.ghost:hover { background: #fff; border-color: #cfc8ba; }
+
+.panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.pane-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pane-head label { font-weight: 600; }
+.count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+textarea {
+  width: 100%;
+  min-height: 320px;
+  resize: vertical;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fcfbf8;
+  color: inherit;
+  font: inherit;
+  line-height: 1.9;
+}
+
+textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: #fff; }
+#output { background: var(--accent-soft); }
+
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.status { color: var(--accent); font-size: 14px; min-height: 1.2em; }
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  max-width: 1200px;
+  margin: 18px auto 0;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.options label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.options input { width: 17px; height: 17px; accent-color: var(--accent); }
+
+.report {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  max-width: 1200px;
+  margin: 18px auto 0;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+}
+
+.card h2 { margin: 0 0 12px; font-size: 17px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 16px;
+  margin: 0;
+}
+
+.stats dt { color: var(--muted); }
+.stats dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.stats dd.zero { color: #b6b0a4; font-weight: 400; }
+
+.direction { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+
+.controls, .notes { margin: 0; padding-inline-start: 18px; }
+.controls li { margin-bottom: 4px; }
+.controls li.empty { list-style: none; margin-inline-start: -18px; color: var(--muted); }
+.controls code {
+  background: #f1efe9;
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 13px;
+}
+
+.notes li { color: var(--warn); margin-bottom: 6px; }
+
+footer {
+  max-width: 1200px;
+  margin: 26px auto 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer code { background: #efece5; border-radius: 5px; padding: 1px 5px; }
+
+@media (max-width: 860px) {
+  .panes, .report { grid-template-columns: 1fr; }
+  textarea { min-height: 220px; }
+}

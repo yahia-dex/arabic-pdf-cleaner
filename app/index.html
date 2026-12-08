@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>منضّف نص PDF</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="intro">
+        <h1>منضّف نص PDF</h1>
+        <p class="sub">
+          الصق نصاً منسوخاً من PDF واخرج بنص مرتب: أسطر متصلة، أقواس سليمة، ومن غير حروف تحكم خفية.
+          كل الحساب جوه المتصفح، مفيش سيرفر ومفيش نص بيسيب جهازك.
+        </p>
+      </div>
+      <div class="actions">
+        <button id="sample" class="ghost" type="button">جرّب نصاً تجريبياً</button>
+        <button id="clear" class="ghost" type="button">تفريغ</button>
+      </div>
+    </header>
+
+    <main class="panes">
+      <section class="pane">
+        <div class="pane-head">
+          <label for="input">النص المنسوخ</label>
+          <span id="input-count" class="count">0 حرف</span>
+        </div>
+        <textarea id="input" dir="rtl" spellcheck="false" placeholder="الصق هنا النص اللي جاي من PDF…"></textarea>
+      </section>
+
+      <section class="pane">
+        <div class="pane-head">
+          <label for="output">النص بعد التنضيف</label>
+          <span id="output-count" class="count">0 حرف</span>
+        </div>
+        <textarea id="output" dir="rtl" readonly spellcheck="false" placeholder="النتيجة تظهر هنا أول ما تلزق نص."></textarea>
+        <div class="row">
+          <button id="copy" type="button">انسخ النتيجة</button>
+          <button id="download" class="ghost" type="button">نزّل .txt</button>
+          <span id="copy-status" class="status" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+
+    <section class="options" aria-label="خيارات التنضيف">
+      <label><input type="checkbox" id="opt-join" checked /> ضم الأسطر المقطوعة</label>
+      <label><input type="checkbox" id="opt-pages" checked /> شيل أرقام الصفحات</label>
+      <label><input type="checkbox" id="opt-brackets" checked /> صلّح الأقواس المقلوبة</label>
+      <label><input type="checkbox" id="opt-breaks" checked /> حافظ على فواصل الأسطر</label>
+    </section>
+
+    <section class="report">
+      <article class="card">
+        <h2>إيه اللي اتغيّر</h2>
+        <dl id="stats" class="stats"></dl>
+      </article>
+      <article class="card">
+        <h2>حروف التحكم والاتجاه</h2>
+        <p id="direction" class="direction"></p>
+        <ul id="controls" class="controls"></ul>
+        <ul id="notes" class="notes"></ul>
+      </article>
+    </section>
+
+    <footer>
+      <p>
+        مبني على <code>arab-dev-mcp</code>: <code>cleanPdfText</code> و<code>inspectBidi</code> من
+        <code>arab-dev-mcp/lib/arabic</code>. الصفحة مش بترسل أي طلب شبكة بعد ما تتحمّل.
+      </p>
+    </footer>
+
+    <script src="bundle.js"></script>
+  </body>
+</html>

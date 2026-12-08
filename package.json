@@ -1,0 +1,39 @@
+{
+  "name": "arabic-pdf-cleaner",
+  "version": "1.0.0",
+  "description": "A single page that cleans Arabic text copied out of a PDF: joined lines, fixed brackets, no invisible bidi junk. Runs locally, no backend.",
+  "license": "MIT",
+  "author": "Yahia Reda",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "app",
+    "server.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "esbuild app/main.js --bundle --format=iife --target=es2020 --outfile=app/bundle.js --log-level=warning",
+    "start": "npm run build && node server.mjs",
+    "serve": "node server.mjs",
+    "test": "npm run build && node --test test/*.test.js"
+  },
+  "keywords": [
+    "arabic",
+    "pdf",
+    "rtl",
+    "bidi",
+    "text-cleanup",
+    "arab-dev-mcp",
+    "no-backend"
+  ],
+  "dependencies": {
+    "arab-dev-mcp": "github:yahia-dex/arab-dev-mcp"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.1"
+  }
+}
